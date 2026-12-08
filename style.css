@@ -1,113 +1,186 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    margin: 0;
-    padding: 0px;
-    background-color: white;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  overflow-x: hidden; /* Evita rolagem horizontal indesejada */
 }
 
-.topContainers {
-    display: flex;
-    width: 100%;
+.barra {
+  background-color: #000000;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 25px;
+  position: relative;
 }
 
-.box {
-    flex: 1;
-    height: 100px;
-    background-color: black;
-    color: white;
-    text-decoration: none;
-    border-radius: 0px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
-    font-weight: bold;
-    transition: background-color 0.2s;
+.article-box {
+  width: 30%;
+  text-align: center;
 }
 
-.box:hover {
-    background-color: lightgray;
+.article-title {
+  font-size: 35px;
+  font-weight: bold;
+  list-style: none;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.article-title::-webkit-details-marker {
+  display: none;
+}
+
+.article-title:hover {
+  background-color: gray;
+}
+
+.article-text {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 100;
+  margin: 0;
+  padding: 50px 10%;
+  background-color: #111111;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  text-align: left;
 }
 
 .direito1 {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    gap: 20px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
 }
 
 .direito1title {
-    background-color: black;
-    width: 300px;
-    height: 150px;
-    padding: 50px;
-    margin: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-size: 50px;
-    font-weight: bold;
-}
-
-.direito1text {
-    color: black;
-    word-break: break-all;
+  background-color: black;
+  width: 300px;
+  min-height: 150px;
+  padding: 50px;
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  flex-shrink: 0;
 }
 
 .direito2 {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    width: 100%;
-    background-color: gray;
-    align-items: center;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  background-color: gray;
+  align-items: center;
 }
 
 .direito2title {
-    background-color: black;
-    width: 300px;
-    height: 150px;
-    padding: 50px;
-    margin: 20px;
-    display: flex;
-    color: white;
-    font-size: 50px;
-    align-items: center;
-    font-weight: bold;
-    justify-content: center;
-}
-
-.direito2text {
-    color: black;
-    word-break: keep-all;
-    margin: 20px;
-    padding: 20px;
+  background-color: black;
+  width: 300px;
+  min-height: 150px;
+  padding: 50px;
+  margin: 20px;
+  display: flex;
+  color: white;
+  font-size: 50px;
+  align-items: center;
+  font-weight: bold;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .direito3 {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    width: 100%;
-    align-items: center;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
 }
 
 .direito3title {
-    background-color: black;
-    width: 300px;
-    height: 150px;
-    padding: 50px;
-    margin: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-size: 50px;
-    font-weight: bold;
+  background-color: black;
+  width: 300px;
+  min-height: 150px;
+  padding: 50px;
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  flex-shrink: 0;
 }
 
+.direito1text
+.direito2text
 .direito3text {
-    color: black;
-    word-break: break-all;
+  color: black;
+  line-height: 1.5;
+  padding-right: 20px;
+}
+/* Ajustes para telemóvel */
+@media (max-width: 768px) {
+  .barra {
+    flex-direction: flex;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .article-box {
+    width: 100%;
+  }
+
+  .article-title {
+    font-size: 24px;
+  }
+
+  .article-text {
+    padding: 24px 20px;
+    font-size: 1rem;
+    min-height: auto;
+  }
+
+  .direito1,
+  .direito2,
+  .direito3 {
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 15px;
+  }
+
+  .direito1title,
+  .direito2title,
+  .direito3title {
+    width: 100%;
+    max-width: 320px;
+    min-height: 110px;
+    padding: 25px 15px;
+    margin: 0;
+    font-size: 32px;
+  }
+
+  .direito1text,
+  .direito2text,
+  .direito3text {
+    width: 100%;
+    margin: 0;
+    padding: 10px 5px;
+    font-size: 1rem;
+  }
 }
